@@ -35,6 +35,13 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('json', v => JSON.stringify(v).replace(/</g, '\\u003c'));
   eleventyConfig.addFilter('backlinks', page => load().backlinks(page.inputPath.replace(/^\.\//, '')));
   eleventyConfig.addFilter('noteBody', (rel, pageUrl) => { const n = load().notes.find(n => n.rel === rel); return n ? md.render(n.body, { pageUrl }) : ''; });
+  // the Write-to-us button: dropped in at the end of the body text, above any Sources section
+  eleventyConfig.addFilter('writeToUs', (html, contact, url) => {
+    if (url === '/models/linden-cove/') return html;
+    const cta = '<div class="page-cta"><a class="btn" href="mailto:' + contact + '?subject=Working%20with%20the%20Lab">Write to us</a></div>';
+    const m = /<h2[^>]*>\s*Sources\s*<\/h2>/i.exec(html);
+    return m ? html.replace(m[0], cta + m[0]) : html + cta;
+  });
   const svgCache = new Map();
   eleventyConfig.addFilter('workImage', rel => { const f = require('path').join(__dirname, 'assets', 'work', require('path').basename(rel, '.md') + '.svg'); if (svgCache.has(f)) return svgCache.get(f); let s = ''; try { s = require('fs').readFileSync(f, 'utf8'); } catch (e) {} svgCache.set(f, s); return s; });
   let funderFiles = null;

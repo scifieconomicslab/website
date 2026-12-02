@@ -26,5 +26,3 @@ Linden Cove is a toy model of a small town economy with twelve causal links: ren
 The mood number combines three things: what people keep after tax and rent (weight 0.4), how many have work (0.3) and how good the public services are (0.3), minus a penalty when there are more households than homes.
 
 The Linden Cove model is a teaching device. We can model your regions, your towns, and help you explore the future of both present and alternate economics.
-
-<p style="margin-top:24px"><a class="btn" href="mailto:hello@scifieconomicslab.net?subject=Bring%20us%20your%20problems">Write to us</a></p>
