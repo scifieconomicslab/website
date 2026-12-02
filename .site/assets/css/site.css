@@ -36,6 +36,7 @@ img,svg{max-width:100%}
 .mlinks{display:grid;gap:4px;padding:10px 0}
 .mlinks a{font:500 14px var(--sans);color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:10px}
 .mlinks a:hover,.mlinks a[aria-current]{background:var(--line)}
+.page-cta{margin:44px auto 0}
 .pal{position:relative}
 .pal>button{display:flex;align-items:center;gap:8px;font:500 13px var(--sans);color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px 8px 8px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
 .sw{display:inline-flex}.sw i{width:11px;height:20px;display:block}.sw i:first-child{border-radius:6px 0 0 6px}.sw i:last-child{border-radius:0 6px 6px 0}
