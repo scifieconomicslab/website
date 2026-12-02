@@ -16,9 +16,9 @@ source_label: "Applied Network Science, Operationalizing anthropological theory"
 tags: [showcase]
 ---
 
-We have a line of research on reading online conversations as networks, led by Alberto Cottica. A 2020 paper, _Semantic social networks: a new approach to scaling digital ethnography_, proposed treating online conversations as communities and representing them as networks of key concepts and their associations as participants perceived them. Network science then found the conceptual constructs where participants converged. Alberto and co-authors published a series of such papers between 2016 and 2023, applying the technique to several large ethnographic corpora: community-provided health and social care, European digital policy, the rise of populist politics in Europe, innovation in methods of political participation, and economic reform as professional politicians saw it.
+We have a line of research on reading online conversations as networks, led by Alberto Cottica. A 2020 paper, _Semantic social networks: a new approach to scaling digital ethnography_, proposed treating online conversations as communities and representing them as networks of key concepts and their associations as participants perceived them. Network science then found the conceptual constructs where participants converged.
 
-The method was the one we used to read communities; the wiki-as-data work applied it to books and concepts.
+ Alberto and co-authors published a series of such papers between 2016 and 2023, applying the technique to several large ethnographic corpora: community-provided health and social care, European digital policy, the rise of populist politics in Europe, innovation in methods of political participation, and economic reform as professional politicians saw it. The method was the one we used to read communities; the wiki-as-data work applied it to books and concepts.
 
 ## Sources
 

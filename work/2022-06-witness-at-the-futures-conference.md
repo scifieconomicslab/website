@@ -16,7 +16,7 @@ source_label: "Yudhanjaya, The floating city of Witness"
 tags: [showcase]
 ---
 
-We described Witness in a paper written for the Futures Conference in Turku in June 2022 and released under CC BY 4.0, according to the brief. The authors were Alberto Cottica, Cukeric, El-Imam, Pettai and Matteo Uguzzoni. The paper set out the world, its Distrikts and the card game as a method for studying alternative economies. It gave the project an academic citation; the sources read for this entry said nothing about how the paper was received.
+We described Witness in a paper written for the Futures Conference in Turku in June 2022 and released under CC BY 4.0, according to the brief. The authors were Alberto Cottica, Cukeric, El-Imam, Pettai and Matteo Uguzzoni. The paper set out the world, its Distrikts and the card game as a method for studying alternative economies. 
 
 ## Sources
 

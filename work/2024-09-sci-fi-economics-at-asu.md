@@ -19,7 +19,7 @@ tags: [showcase]
 
 Our J M Applegate and Andrew Dana Hudson led a one-hour workshop hosted by the Lincoln Center for Applied Ethics and the ASU Worldbuilding Initiative on Wednesday 18 September 2024 at the Piper Writers House on the Tempe campus, with a livestream. It was free and open to the public.
 
-We started from a core problem in economics: researchers could not run large experiments on new economic systems, so the effects of new policies were hard to predict. We asked how imagination and speculative fiction could help design better economic futures, what futures people wanted, how to invite others into them and what storytelling could offer as a model for an economy. Attendees were invited to worldbuild alongside the presenters.
+They started from a core problem in economics: researchers could not run large experiments on new economic systems, so the effects of new policies were hard to predict. With this in mind, they led a workshop on how imagination and speculative fiction could help design better economic futures, what futures people wanted, how to invite others into them and what storytelling could offer as a model for an economy. 
 
 ## Sources
 

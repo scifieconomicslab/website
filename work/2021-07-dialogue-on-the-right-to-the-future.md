@@ -16,4 +16,4 @@ source_label: ""
 tags: [showcase, needs-url]
 ---
 
-Our Azzurra Spirito and Shata Diallo talked about the right to the future, the capacity to aspire and generative conflict, as part of the Aut project on collective imagination. Azzurra took part as an interlocutor. No recording or write-up was found.
+Our Azzurra Spirito and Shata Diallo talked about the right to the future, the capacity to aspire and generative conflict, as part of the Aut project on collective imagination. Azzurra took part as an interlocutor. 

@@ -16,9 +16,9 @@ source_label: "Edgeryders, Witness: the Internet Futures Edition"
 tags: [showcase]
 ---
 
-We developed the game in public, in the world of Witness. A post of 14 August 2021 set out an Internet Futures Edition: live-streamed tournaments that asked how internet technologies might work in alternative economies and societies, and what the Internet should do for humanity.
+A post of 14 August 2021 set out an Internet Futures Edition: live-streamed tournaments that asked how internet technologies might work in alternative economies and societies, and what the Internet should do for humanity.
 
-We planned the tournaments for autumn 2021, filed the work under the NGI Impact Summit and prepared a role at the NGI Impact Conference on 29 November. A closed playtest was reported on 10 December 2021 from a session with four platform members and two outsiders, used to guide further design. From forum post to playtested prototype in one season, and Witness followed later the same year. The playtest findings were in the thread and are not summarised here.
+Using the world of Witness that we had developed in public, we also developed a game, one where people would lead their societies - each with a vastly different social contract and economic model - through repeated waves of Black Swan events.  We planned the tournaments for autumn 2021, under the NGI Impact Summit, and prepared a role at the NGI Impact Conference on 29 November. 
 
 ## Sources
 

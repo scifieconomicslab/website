@@ -16,9 +16,9 @@ summary: "Six economic ideas, plus one rule for science fiction, that writers ca
 why_it_matters: "A ready-made starter kit for writers: each concept comes with books that show it at work."
 ---
 
-Our Alberto Cottica posted a short slide set for fiction writers to Edgeryders on 11 June 2025, after a workshop led by a colleague at Istanbul Innovation Days. The organiser had asked for five concepts, and the slides gave six from economics and one general rule. The seven items, each with the fiction that illustrated it:
+Our Alberto Cottica posted a short slide set for fiction writers to Edgeryders on 11 June 2025, after a workshop led by a colleague at Istanbul Innovation Days, exploring concepts from economic theory and intersections from science fiction:
 
-| Concept | What it says | Where fiction uses it |
+| Concept | Description | Use in science fiction |
 |---|---|---|
 | Leontief's input-output model | Maps how sectors supply one another, useful for planning and for controlling inflation | Robinson's Mars trilogy, Le Guin's The Dispossessed |
 | Modern Monetary Theory | How government spending and money creation work | Doctorow's The Lost Cause, with its local currencies |
@@ -28,7 +28,7 @@ Our Alberto Cottica posted a short slide set for fiction writers to Edgeryders o
 | Incentive compatibility | A system has to work with ordinary, flawed people; it cannot assume altruists | Doctorow's Walkaway, Robinson's The Ministry for the Future |
 | Avoid unobtainium | Do not assume general AI or blockchain will solve problems they are not already solving | |
 
-The slides were public and reusable.
+
 
 ## Sources
 
