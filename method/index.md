@@ -3,11 +3,9 @@ title: "How we work with a place"
 type: method
 stage: sapling
 status: working
-summary: "What working with a place looks like in practice: loops of models, fiction and argument, ending in a choice the town makes for itself."
+summary: "An economy is a set of rules a society chose. We help a place see its options, test them and understand the experience of living with those choices before it commits."
 tags: [method]
 ---
-
-An economy is a set of rules a society chose. We help a place see its options, test them and tell the story of living in them before it commits.
 
 The chart on our front page draws the process as nine tidy steps. Real life is not so tidy. We need three kinds of thinking that rarely share a room:
 
@@ -23,7 +21,7 @@ An option that seems viable can give us many branching paths. Fiction helps us e
 
 One residency group wrote a 2050 Messina, [[2025-03-the-great-retrofit-world|The Great Retrofit]], a costed plan to retrofit 60,000 homes down to the financing, the rent cap, the land trust and the people it would displace. Another built Anissem by playing characters, two migrants and a former mayor among them, and living inside the rules their city had chosen. The Witness card game does it in an evening: players steer a region with different social contracts through a pandemic and a market crash, then argue about the choices they made.
 
-Then the community. The paths and their stories go back to the people: mayors, officials, business owners, the residents who will wake up one morning under the new rules. They make their choices. Those choices, in turn, trigger another cycle. A model turns into a monitoring tool; a set of stories become a canary in the coal mine. Cycle by cycle, we cull the dead options from the garden of forking paths and help people choose the futures they want to live in - and the roads they might take to get there.
+Then the community. The paths and their stories go back to the people: mayors, officials, business owners, the residents who will wake up one morning under the new rules. They make their choices. Those choices, in turn, trigger another cycle. A model turns into a monitoring tool; a set of stories become a canary in the coal mile. Cycle by cycle, we cull the dead options from the garden of forking paths and help people choose the futures they want to live in - and the roads they might take to get there.
 
 This is what we call generative ethnography. 
 
