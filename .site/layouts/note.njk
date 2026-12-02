@@ -35,7 +35,7 @@ layout: base.njk
   {% endif %}
   <div class="body">{{ content | writeToUs(site.contact, page.url) | safe }}</div>
   {% if thread %}<p><a href="{{ thread }}">Discuss this note on Edgeryders</a></p>{% endif %}
-  {% if bl.length %}<aside class="back"><h2 style="font-size:20px">Linked from</h2><ul>
+  {% if bl.length and not hide_backlinks %}<aside class="back"><h2 style="font-size:20px">Linked from</h2><ul>
     {% for b in bl %}<li><a href="{{ b.url | rel(page.url) }}">{{ b.title }}</a></li>{% endfor %}
   </ul></aside>{% endif %}
 </div></article>
