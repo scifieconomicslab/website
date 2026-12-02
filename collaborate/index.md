@@ -14,7 +14,7 @@ Economists, writers and the people of a place in one room, building a scenario f
 
 ## Research and futures
 
-Bring our tools into your inquiry: rapid computation simulation and modelling, large-scale ethnography, and science fiction narratives to explore the futures that numbers alone cannot expect. In Colombo, a one-to-one replica of the city let the team test the first phases of a 2.78 trillion rupee transport plan. The [[models/linden-cove|town model]] on our front page is a smaller version of the same idea.
+Bring our tools into your inquiry: rapid computational simulation and modelling, large-scale ethnography, and science fiction narratives to explore the futures that top-down averages and models cannot adequately demonstrate. In Colombo, a one-to-one replica of the city let the team test the first phases of a 2.78 trillion rupee transport plan. The [[models/linden-cove|town model]] on our front page is a smaller version of the same idea.
 
 ## Leadership retreats
 
