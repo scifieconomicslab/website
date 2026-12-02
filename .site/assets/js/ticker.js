@@ -4,8 +4,6 @@
   else root.TownTicker = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const NAMES = { infra: 'infra', edu: 'edu', just: 'just', transit: 'transit', health: 'health' };
-  const SPEAKER = { infra: 'Tomas Reyes', edu: 'Aya Tanaka', just: 'Old Bram', transit: 'Tomas Reyes', health: 'Dr Ines Moreau' };
 
   function create(data, rng) {
     const last = {};        // cooldown key -> tick
@@ -54,8 +52,8 @@
         if (G[k] < 0.7) add(make('svc_low_' + k, {}, t, 'svc_low_' + k));
         if (G[k] > 1.3) add(make('svc_high_' + k, {}, t, 'svc_high_' + k));
       }
-      const B6 = ago(6).B, dB = (rec.B - B6) / B6;
-      if (hist.length > 6 && Math.abs(dB) > 0.15) add(make(dB > 0 ? 'budget_swing_up' : 'budget_swing_down', { delta: Math.round(Math.abs(dB) * 100) }, t, 'budget_swing'));
+      const B6 = ago(6).B;
+      if (hist.length > 6 && B6 > 0 && Math.abs((rec.B - B6) / B6) > 0.15) add(make(rec.B > B6 ? 'budget_swing_up' : 'budget_swing_down', { delta: Math.round(Math.abs((rec.B - B6) / B6) * 100) }, t, 'budget_swing'));
       const N12 = ago(12).N, dN = (rec.N - N12) / N12;
       if (hist.length > 12 && dN > 0.03) add(make('pop_growth', { n: Math.round(rec.N - N12) }, t));
       if (hist.length > 12 && dN < -0.03) add(make('pop_loss', { n: Math.round(N12 - rec.N) }, t));
@@ -87,7 +85,7 @@
       return out.slice(0, 2);
     }
     function filler(t) { return make('filler', {}, t); }
-    return { tick, filler, firmStates: () => fstate };
+    return { tick, filler };
   }
   return { create };
 });

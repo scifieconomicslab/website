@@ -17,6 +17,11 @@ function build() {
   const errors = [];
   const notes = v.notes.filter(n => n.data.heritage_type);
 
+  notes.forEach(n => {
+    if (n.data.heritage_type === 'branch' && !n.data.branch) errors.push(n.rel + ': branch note without a branch title');
+    if (n.data.heritage_type === 'cluster' && (!n.data.branch || !n.data.sub_branch)) errors.push(n.rel + ': cluster note without branch or sub_branch');
+  });
+
   const branches = notes.filter(n => n.data.heritage_type === 'branch').map(n => ({
     id: slugify(n.data.branch), title: n.data.branch, color: BRANCH_COLORS[n.data.branch] || 'mute', url: n.url,
     why: n.data.why || '', summary: n.data.summary || ''

@@ -43,7 +43,7 @@
     const nown = OWN * N, nw = N - nown;
     const svcProd = Math.pow(G.infra, EPS.infra) * Math.pow(G.edu, EPS.edu) * Math.pow(G.health, EPS.health);
     const prod = Y0 * Math.pow(s.W, 0.4) * svcProd * (1 - TDRAG * Math.max(0, tax - 0.25));
-    const ovh = OVH / Math.pow(G.just, 0.15);
+    const ovh = OVH / Math.max(Math.pow(G.just, 0.15), 1e-6);
     let E = s.E;
     const Etarget = s.D / (Y0 * svcProd);
     const U = Math.max(0, nw - E);
@@ -91,7 +91,7 @@
       G: Object.assign({}, G), own_over_work: (incO / Math.max(1, nown)) / (wb / Math.max(1, nw)),
       // extras for the interface (not part of the golden comparison)
       x: { nw, nown, renters, rentTotal, incO, wb, cw, co, cg: GLOC * taxTotal, stab, X, D, W: s.W, xs: s.xs,
-           burden: rent / (s.w * (1 - tax)), crowd, vacancy: Math.max(0, (s.Hs - N) / s.Hs), occupied: Math.min(N, s.Hs) / s.Hs,
+           burden: rent / Math.max(1, s.w * (1 - tax)), crowd, vacancy: Math.max(0, (s.Hs - N) / s.Hs), occupied: Math.min(N, s.Hs) / s.Hs,
            local: cw + co + GLOC * taxTotal, jobs: E / nw, tax, rent }
     };
   }
@@ -130,6 +130,6 @@
     return hist;
   }
 
-  return { KEYS, SHARE0, DELTA, EPS, N0, E0, W0, B0, X0, BPC0, INC_PC0, USTAR, LOCAL0, R0, T0, HS0, F0,
+  return { KEYS, SHARE0, N0, E0, W0, B0, X0, USTAR, LOCAL0, R0, T0, HS0,
            createTown, applyEvent, step, run, poolMove, toFractions, mulberry32, clamp };
 });

@@ -9,6 +9,7 @@ kind: webinars
 who: "The Lab, Fondazione di Comunita di Messina"
 motif: orbit4
 featured: true
+partners: "Fondazione di Comunità Messina"
 source_url: "https://fdcmessina.org/2026/10/19/one-planet-one-humanity-global-webinar-series/"
 source_label: "Fondazione di Comunita Messina, One Planet, One Humanity"
 tags: [showcase]
@@ -16,13 +17,7 @@ summary: "Four global webinars, from 19 November 2026 to 22 January 2027, on cli
 why_it_matters: "The first near-term audience and the immediate deadline. Registration links are published, and the first session is 19 November."
 ---
 
-## What it is
-
-Fondazione MeSSInA, the Sci-Fi Economics Lab and international partners convene four global webinars on the long waves a civilisation has to cross. Each session starts at 15:00 Central European Time, runs on Zoom with interpretation in English, Spanish and Italian, and includes contributions from territorial initiatives, meaning people with practical experience of the change under discussion.
-
-## What we did
-
-The Lab co-convenes the series, and Yudhanjaya Wijeratne brings speculative thinking from science fiction into each conversation. The programme is:
+Together with Fondazione di Comunità Messina and international partners, we convened four global webinars on the long waves a civilisation has to cross. Each session ran at 15:00 Central European Time on Zoom, with interpretation in English, Spanish and Italian, and included contributions from territorial initiatives, meaning people with practical experience of the change under discussion. We co-convened the series, and our Yudhanjaya Wijeratne brought speculative thinking from science fiction into each conversation. The programme was:
 
 | Date | Session | Main speaker | Discussants |
 |---|---|---|---|
@@ -31,11 +26,7 @@ The Lab co-convenes the series, and Yudhanjaya Wijeratne brings speculative thin
 | 11 Dec 2026 | Metamorphosis | Edgar Morin, in a lecture recorded before his death | Samuel Barco Serrano, SOKIO; Juan de Dios Garcia Serrano, Pablo de Olavide University |
 | 22 Jan 2027 | A new economy | Olivier De Schutter, Chair of NEEP and former UN Special Rapporteur on extreme poverty; Sandrine Dixson-Decleve, Executive Chair of Earth4All; Jo Swinson, CEO of Partners 4 a New Economy | None, panel discussion between the three main speakers |
 
-The organisers also invite practitioners to apply to speak and set no fixed criteria. The foundation's Horcynus Festival that summer, from 18 July to 12 August 2026, ran under the title Eutopie, Un pianeta, una umanità, so the series continues a theme the foundation had already taken public.
-
-## How it turned out
-
-The series is ongoing at the time of writing. For a partner, the series is the place to see the Lab in public: a science fiction writer in the room with a climatologist, a demographer and economists, asked what each long wave looks like when someone has to live through it.
+The organisers also invited practitioners to apply to speak and set no fixed criteria. The foundation's Horcynus Festival that summer, from 18 July to 12 August 2026, had run under the title Eutopie, Un pianeta, una umanità, so the series continued a theme the foundation had already taken public. The series was under way at the time of writing. For a partner, it was the place to see the Lab in public: a science fiction writer in the room with a climatologist, a demographer and economists, asked what each long wave looks like when someone has to live through it.
 
 ## Sources
 

@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% if title and page.url != '/' %}{{ title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ summary or site.tagline }}">
+<meta property="og:title" content="{% if title and page.url != '/' %}{{ title }} · {% endif %}{{ site.title }}">
+<meta property="og:description" content="{{ summary or site.tagline }}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="{{ page.url | root }}assets/css/tokens.css?v={{ build }}">
 <link rel="stylesheet" href="{{ page.url | root }}assets/css/site.css?v={{ build }}">
 <script>
@@ -20,15 +24,26 @@ if(p&&ok[p])document.documentElement.setAttribute('data-palette',p);}catch(e){}}
 <header class="top"><div class="wrap">
   <a class="logo" href="{{ '/' | rel(page.url) }}"><i>Sci-Fi</i> Economics Lab</a>
   <nav aria-label="Main">
-    <a href="{{ '/' | rel(page.url) }}#run">Run the town</a>
-    <a href="{{ '/' | rel(page.url) }}#why">Why</a>
-    <a href="{{ '/' | rel(page.url) }}#method">How</a>
+    <a href="{{ '/models/linden-cove/' | rel(page.url) }}"{% if page.url == '/models/linden-cove/' %} aria-current="page"{% endif %}>Run the town</a>
+    <a href="{{ '/method/' | rel(page.url) }}"{% if page.url == '/method/' %} aria-current="page"{% endif %}>Our methods</a>
     <a href="{{ '/work/' | rel(page.url) }}"{% if page.url == '/work/' %} aria-current="page"{% endif %}>Our work</a>
     <a href="{{ '/heritage/' | rel(page.url) }}"{% if page.url == '/heritage/' %} aria-current="page"{% endif %}>Heritage</a>
     <a href="{{ '/work/2027-01-a-new-alliance-and-a-base-in-sicily/' | rel(page.url) }}"{% if page.url == '/work/2027-01-a-new-alliance-and-a-base-in-sicily/' %} aria-current="page"{% endif %}>Messina</a>
-    <a href="{{ '/' | rel(page.url) }}#join">Collaborate</a>
-    <a href="{{ '/people/' | rel(page.url) }}"{% if page.url == '/people/' %} aria-current="page"{% endif %}>People</a>
-  </nav>
+    <a href="{{ '/offers/' | rel(page.url) }}"{% if page.url == '/offers/' %} aria-current="page"{% endif %}>Collaborate</a>
+  <a href="{{ '/people/' | rel(page.url) }}"{% if page.url == '/people/' %} aria-current="page"{% endif %}>People</a>
+</nav>
+<details class="mnav">
+  <summary>Menu</summary>
+  <div class="mlinks">
+    <a href="{{ '/models/linden-cove/' | rel(page.url) }}">Run the town</a>
+    <a href="{{ '/method/' | rel(page.url) }}">Our methods</a>
+    <a href="{{ '/work/' | rel(page.url) }}">Our work</a>
+    <a href="{{ '/heritage/' | rel(page.url) }}">Heritage</a>
+    <a href="{{ '/work/2027-01-a-new-alliance-and-a-base-in-sicily/' | rel(page.url) }}">Messina</a>
+    <a href="{{ '/offers/' | rel(page.url) }}">Collaborate</a>
+    <a href="{{ '/people/' | rel(page.url) }}">People</a>
+  </div>
+</details>
 </div></header>
 <main id="main">
 {{ content | safe }}

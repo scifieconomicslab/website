@@ -16,7 +16,7 @@ branches:
     sub_branch: "Citizen science and participatory ethnography"
 profession: "Economist"
 heritage_why: "Alberto Cottica co-founded Edgeryders as an open ethnography platform where communities document their own lives and economies."
-heritage_summary: "The Lab's method of generative ethnography — where the place names the problem, the model shows the trade-offs, and fiction makes it felt — descends directly from this practice of communities as co-researchers, not subjects."
+heritage_summary: "The Lab's method of generative ethnography (the place names the problem, the model shows the trade-offs, fiction makes it felt) descends directly from this practice of communities as co-researchers rather than subjects."
 nominated_by: ["alberto"]
 heritage_status: "agreed"
 ---
@@ -29,4 +29,4 @@ Economic analysis, participatory research, network- and data science methods, co
 
 ## In the heritage tree
 
-Alberto Cottica co-founded Edgeryders as an open ethnography platform where communities document their own lives and economies. The Lab's method of generative ethnography — where the place names the problem, the model shows the trade-offs, and fiction makes it felt — descends directly from this practice of communities as co-researchers, not subjects.
+Alberto Cottica co-founded Edgeryders as an open ethnography platform where communities document their own lives and economies. The Lab's method of generative ethnography (the place names the problem, the model shows the trade-offs, fiction makes it felt) descends directly from this practice of communities as co-researchers rather than subjects.

@@ -175,11 +175,11 @@ Branches, clusters, and thinkers expose `why` and `summary` to the tree. A note 
 
 ## Method data
 
-`.site/_data/method.js` selects notes in `method/` that have a `step`, sorts them by `step`, and exposes `label`, `next`, `edge`, `tone`, `caption_title`, `caption_body`, `summary`, and `url` to the flowchart.
+`method/index.md` is the prose page, and `method/flowchart.md` is a data-only note: `.site/_data/method.js` reads the `steps` list from its front matter and exposes `step`, `label`, `next`, and `edge` to the flowchart.
 
-`method-panel.js` holds the hand-drawn SVG geometry for the nodes and edges. The labels come from the notes through `next` and `edge_label`. If a note's `next` list and `edge_label` list have different lengths, the extra labels are simply not used; the build does not fail.
+`method-panel.js` holds the hand-drawn SVG geometry for the nodes and edges. The labels come from `flowchart.md` through `next` and `edge`. If a step's `next` list and `edge` list have different lengths, the extra labels are simply not used; the build does not fail.
 
-The chart groups its nodes into beats, one per `step`, and reveals them in order on a timer. Each beat also carries the edges whose `need` matches that step and their labels, so a step that splits into two arms (5 and 7) shows both at once. The caption strip reads `caption_title` and `caption_body`, falling back to `state_label` and `summary`; see [Editing content](editing.md#how-we-work).
+The chart groups its nodes into beats, one per `step`, and reveals them in order on a timer. Each beat also carries the edges whose `need` matches that step and their labels, so a step that splits into two arms (5 and 7) shows both at once. The tour plays once and stops on the final state; Replay restarts it. See [Editing content](editing.md#how-we-work).
 
 ## Ticker data
 

@@ -5,8 +5,9 @@ const matter = require('gray-matter');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 // folders that are never part of the published vault: tooling, internal docs and the brief
-const SKIP = new Set(['node_modules', '_site', 'model', 'templates', '.site', '.obsidian', '.github', '.git', 'ticker', 'docs', 'brief']);
-const SKIP_FILES = new Set(['PLAN.md', 'README.md']);
+  // 'copy' must stay indexed: the front page reads copy/*.md through the noteBody filter
+  const SKIP = new Set(['node_modules', '_site', 'model', 'templates', '.site', '.obsidian', '.github', '.git', 'ticker', 'docs', 'brief']);
+const SKIP_FILES = new Set(['PLAN.md', 'README.md', 'policy-on-opinion-essays.md']);
 
 const slugify = s => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
@@ -70,7 +71,18 @@ function load() {
   };
   for (const n of notes) { addEdge(n, n.body); addEdge(n, JSON.stringify(n.data)); }
   const missing = [];
-  for (const n of notes) { let m; RE.lastIndex = 0; while ((m = RE.exec(n.body))) { if (!m[1] && !resolve(m[2])) missing.push(`${n.rel}: [[${m[2]}]]`); } }
+  for (const n of notes) {
+    const texts = [n.body, JSON.stringify(n.data)];
+    for (const text of texts) {
+      let m; RE.lastIndex = 0;
+      while ((m = RE.exec(text))) {
+        if (m[1]) continue;
+        const target = m[2].split('|')[0].trim();
+        if (target.startsWith('#')) continue;
+        if (!resolve(target)) missing.push(`${n.rel}: [[${m[2]}]]`);
+      }
+    }
+  }
   cache = { notes, index, resolve, backlinks: rel => back.has(rel) ? [...back.get(rel).values()] : [], missing, duplicateTitles, ROOT, slugify };
   return cache;
 }

@@ -7,8 +7,8 @@ layout: base.njk
   <h1>{{ title }}</h1>
   <div class="badges">
     {% if type %}<span class="pill">{{ type }}</span>{% endif %}
-    <span class="pill {{ stage or 'seedling' }}" title="Growth stage">{{ stage or 'seedling' }}</span>
-    <span class="pill {{ status or 'working' }}" title="Epistemic status">{{ status or 'working' }}</span>
+    {% if type != 'heritage' %}<span class="pill {{ stage or 'seedling' }}" title="Growth stage">{{ stage or 'seedling' }}</span>
+    <span class="pill {{ status or 'working' }}" title="Epistemic status">{{ status or 'working' }}</span>{% endif %}
     {% if opinion %}<span class="pill" style="background:var(--sun)">Opinion essay</span>{% endif %}
   </div>
   {% if type == 'person' and photo %}<img class="portrait" src="{{ photo | rel(page.url) }}" alt="Portrait of {{ title }}" width="208" height="240">{% endif %}

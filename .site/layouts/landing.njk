@@ -18,7 +18,70 @@ layout: base.njk
       <div class="feed"><div class="now" id="tickNow" aria-live="polite">Opening the paper</div><div class="hist" id="tickHist"></div></div>
     </div>
   </div>
-</div></section>
+</div>
+<details class="townbar" id="run">
+  <summary><span class="ttitle">Linden Cove</span><span class="thint">- Model Active - Click to run the town!</span></summary>
+  <div class="deck-inner">
+    <h2 class="vh">Run the town controls</h2>
+    <div class="deck-grid">
+      <div class="panel" id="controls">
+        <h3>You decide</h3>
+        <div class="ctl"><label for="rent">Average rent <b id="vRent">30</b></label><input id="rent" type="range" min="15" max="60" step="1" value="30"><div class="sub" id="rentSub">coins a month, about 30% of the average wage</div></div>
+        <div class="ctl"><label for="tax">Income tax <b id="vTax">20%</b></label><input id="tax" type="range" min="0" max="50" step="1" value="20"><div class="sub">taken from wages, rents and dividends alike</div></div>
+        <h3 style="margin-top:22px">One budget, five claims</h3>
+        <div id="pool"></div>
+        <div class="stack" id="stack" aria-hidden="true"></div>
+        <div class="hint" id="poolHint">Raise one and the others give way. The lock keeps a share fixed. The pool is whatever tax raises each month.</div>
+      </div>
+
+      <div class="midcol">
+        <div class="panel" id="now">
+          <h3>The town now</h3>
+          <div class="mood"><div class="n" id="mood">50</div><div class="w" id="moodW">Getting by</div><div class="d">Mood, out of 100</div><div class="bar"><i id="moodBar" style="width:50%"></i></div></div>
+          <dl class="stats" id="stats"></dl>
+        </div>
+        <div class="panel flow" id="flow">
+          <h3>Follow the change</h3>
+          <div id="flowMap"></div>
+          <p class="hint" id="flowPrev"></p>
+        </div>
+      </div>
+
+      <div class="panel" id="outside">
+        <h3>Outside your control</h3>
+        <div class="ctl"><label>Weather <b id="wLbl">settled</b></label><div class="meter" aria-hidden="true"><i id="wMeter"></i></div><div class="sub">dry left, wet right</div></div>
+        <div class="ctl"><label>Market <b id="mLbl">normal</b></label><div class="meter" aria-hidden="true"><i id="mMeter"></i></div><div class="sub">freight and orders from outside</div></div>
+        <div class="ev" id="events">
+          <button data-ev="drought">Drought<small>output and exports dip</small></button>
+          <button data-ev="storm">Storm<small>roads and lamps damaged</small></button>
+          <button data-ev="bumper">Bumper harvest<small>a good year</small></button>
+          <button data-ev="cargo">Ship leaves<small>exports fall for a year</small></button>
+        </div>
+        <div class="clock">
+          <span class="t" id="clock">Year 1 · Month 1</span>
+          <button id="play" aria-pressed="true">Pause</button>
+          <button data-speed="1" aria-pressed="true">1x</button><button data-speed="2" aria-pressed="false">2x</button><button data-speed="4" aria-pressed="false">4x</button>
+          <button id="restart">Restart</button>
+        </div>
+        <div class="clock" style="border:0;margin-top:6px;padding-top:0">
+          <label for="scenario" class="hint">Weather deck</label>
+          <select id="scenario"><option value="random">Random</option><option value="hard">A hard decade</option><option value="calm">Calm</option></select>
+          <span class="hint" id="seedLbl"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <figure class="panel chart"><figcaption>People and jobs</figcaption><div id="chartA"></div><div class="legend" id="legA"></div></figure>
+      <figure class="panel chart"><figcaption>Public services, 1.0 is the starting level</figcaption><div id="chartB"></div><div class="legend" id="legB"></div></figure>
+    </div>
+
+    <div class="panel summary" id="summary" tabindex="-1"></div>
+
+    <details class="how"><summary>How this works</summary><div class="inner">{{ 'models/linden-cove.md' | noteBody(page.url) | safe }}</div></details>
+  </div>
+</details>
+</section>
 
 <section class="provoke" id="why" aria-label="Why the Lab exists"><div class="wrap pgrid">
   <div class="ptxt">
@@ -27,67 +90,6 @@ layout: base.njk
     <p class="pcta"><a class="btn alt" href="#method">See how we work</a></p>
   </div>
   <figure class="pfig"><img src="{{ 'assets/img/solarpunk-town.svg' | rel(page.url) }}" alt="A solarpunk town in balance, with green roofs, solar panels, a wind turbine, a tram, a pond and allotment beds" width="760" height="520" loading="lazy"><figcaption>The same town, with the loops closed</figcaption></figure>
-</div></section>
-
-<section class="deck" id="run" aria-label="Run the town"><div class="wrap">
-  <div class="eyebrow">Run the town</div>
-  <div class="deck-grid">
-    <div class="panel" id="controls">
-      <h3>You decide</h3>
-      <div class="ctl"><label for="rent">Average rent <b id="vRent">30</b></label><input id="rent" type="range" min="15" max="60" step="1" value="30"><div class="sub" id="rentSub">coins a month, about 30% of the average wage</div></div>
-      <div class="ctl"><label for="tax">Income tax <b id="vTax">20%</b></label><input id="tax" type="range" min="0" max="50" step="1" value="20"><div class="sub">taken from wages, rents and dividends alike</div></div>
-      <h3 style="margin-top:22px">One budget, five claims</h3>
-      <div id="pool"></div>
-      <div class="stack" id="stack" aria-hidden="true"></div>
-      <div class="hint" id="poolHint">Raise one and the others give way. The lock keeps a share fixed. The pool is whatever tax raises each month.</div>
-    </div>
-
-    <div class="midcol">
-      <div class="panel" id="now">
-        <h3>The town now</h3>
-        <div class="mood"><div class="n" id="mood">50</div><div class="w" id="moodW">Getting by</div><div class="d">Mood, out of 100</div><div class="bar"><i id="moodBar" style="width:50%"></i></div></div>
-        <dl class="stats" id="stats"></dl>
-      </div>
-      <div class="panel flow" id="flow">
-        <h3>Follow the change</h3>
-        <div id="flowMap"></div>
-        <p class="hint" id="flowPrev"></p>
-      </div>
-    </div>
-
-    <div class="panel" id="outside">
-      <h3>Outside your control</h3>
-      <div class="ctl"><label>Weather <b id="wLbl">settled</b></label><div class="meter" aria-hidden="true"><i id="wMeter"></i></div><div class="sub">dry left, wet right</div></div>
-      <div class="ctl"><label>Market <b id="mLbl">normal</b></label><div class="meter" aria-hidden="true"><i id="mMeter"></i></div><div class="sub">freight and orders from outside</div></div>
-      <div class="ev" id="events">
-        <button data-ev="drought">Drought<small>output and exports dip</small></button>
-        <button data-ev="storm">Storm<small>roads and lamps damaged</small></button>
-        <button data-ev="bumper">Bumper harvest<small>a good year</small></button>
-        <button data-ev="cargo">Ship leaves<small>exports fall for a year</small></button>
-      </div>
-      <div class="clock">
-        <span class="t" id="clock">Year 1 · Month 1</span>
-        <button id="play" aria-pressed="true">Pause</button>
-        <button data-speed="1" aria-pressed="true">1x</button><button data-speed="2" aria-pressed="false">2x</button><button data-speed="4" aria-pressed="false">4x</button>
-        <button id="restart">Restart</button>
-      </div>
-      <div class="clock" style="border:0;margin-top:6px;padding-top:0">
-        <label for="scenario" class="hint">Weather deck</label>
-        <select id="scenario"><option value="random">Random</option><option value="hard">A hard decade</option><option value="calm">Calm</option></select>
-        <span class="hint" id="seedLbl"></span>
-      </div>
-    </div>
-  </div>
-
-
-  <div class="charts">
-    <figure class="panel chart"><figcaption>People and jobs</figcaption><div id="chartA"></div><div class="legend" id="legA"></div></figure>
-    <figure class="panel chart"><figcaption>Public services, 1.0 is the starting level</figcaption><div id="chartB"></div><div class="legend" id="legB"></div></figure>
-  </div>
-
-  <div class="panel summary" id="summary" tabindex="-1"></div>
-
-  <details class="how"><summary>How this works</summary><div class="inner">{{ 'models/linden-cove.md' | noteBody(page.url) | safe }}</div></details>
 </div></section>
 
 <section class="funders" id="funders" aria-label="Funders and partners"><div class="wrap">
@@ -109,10 +111,8 @@ layout: base.njk
       <button type="button" id="mreplay" class="mbtn alt">Replay</button>
       <span class="mprog" id="mprogress" aria-live="polite"></span>
     </div>
-    <div class="mcap" aria-live="polite">
-      <b id="mcapTitle"></b>
-      <p id="mcapBody"></p>
-      <a id="mcapLink" href="#" hidden>Open the note</a>
+    <div class="mcap">
+      <a class="btn alt" href="{{ '/method/' | rel(page.url) }}">Learn more about our methods</a>
     </div>
   </div>
 </div></section>

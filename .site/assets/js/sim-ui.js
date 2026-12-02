@@ -25,12 +25,12 @@
     controls: { rent: M.R0, tax: M.T0 * 100, pts: { infra: 25, edu: 25, just: 15, transit: 15, health: 20 }, locked: {} },
     town: null, hist: [], events: [], pending: [], running: !reduceMotion, speed: 1, timer: null,
     seed: parseInt(params.get('seed') || '2026', 10) || 2026, scenario: params.get('scenario') || 'random',
-    lastEv: -99, queue: [], shown: [], quiet: 0, tickerTimer: null, ticker: null, rng: null, tickRng: null, figReady: false, ended: false, change: null
+    lastEv: -99, queue: [], shown: [], quiet: 0, tickerTimer: null, ticker: null, rng: null, tickRng: null, figReady: false, change: null
   };
 
   /* ---------- setup ---------- */
   function reset() {
-    S.change = null; S.town = M.createTown(); S.hist = []; S.events = []; S.pending = []; S.queue = []; S.shown = []; S.ended = false; S.lastEv = -99; S.quiet = 0;
+    S.change = null; S.town = M.createTown(); S.hist = []; S.events = []; S.pending = []; S.queue = []; S.shown = []; S.lastEv = -99; S.quiet = 0;
     S.rng = M.mulberry32(S.seed); S.tickRng = M.mulberry32(S.seed + 7919);
     S.ticker = T.create(DATA.ticker, S.tickRng);
     $('#summary').classList.remove('show');
@@ -98,10 +98,13 @@
   }
 
   /* ---------- simulation loop ---------- */
+  var townbar = document.getElementById('run');
+  function deckOpen() { return !townbar || townbar.open; }
+  if (townbar) townbar.addEventListener('toggle', function () { if (deckOpen()) render(); });
   function drawEvent(t) {
     if (S.pending.length) return S.pending.shift();
     if (S.scenario === 'calm') return null;
-    if (S.scenario === 'hard') return HARD[t % TERM] || null;
+    if (S.scenario === 'hard') return t < TERM ? (HARD[t] || null) : null;
     var r = S.rng();            // always consume one draw so a seed gives one fixed deck
     if (t < 12 || t - S.lastEv < 6) return null;   // a quiet first year
     var acc = 0; for (var i = 0; i < PROB.length; i++) { acc += PROB[i][1]; if (r < acc) return PROB[i][0]; }
@@ -116,7 +119,8 @@
     var items = S.ticker.tick({ t: rec.t, rec: rec, hist: S.hist, ev: ev, M: M });
     if (!items.length) { S.quiet++; if (S.quiet >= 4) { var f = S.ticker.filler(rec.t); if (f) { items = [f]; } } } else S.quiet = 0;
     items.forEach(function (it) { S.queue.push(it); S.quiet = 0; });
-    render(); sendFigure(ev);
+    if (deckOpen()) render();
+    sendFigure(ev);
     if (rec.t % TERM === 0) endTerm();
   }
   function schedule() {
@@ -126,11 +130,12 @@
     S.tickerTimer = setInterval(showNext, 5000 / S.speed);
   }
   function endTerm() {
+    var bar = document.getElementById('run'); if (bar) bar.open = true;
     S.running = false; schedule(); paintPlay();
-    var r = S.hist[S.hist.length - 1], first = S.hist[0], el = $('#summary');
+    var r = S.hist[S.hist.length - 1], el = $('#summary');
     var evs = S.events.map(function (e) { return e.ev.replace('cargo', 'a ship leaving').replace('bumper', 'a bumper harvest') + ' in year ' + Math.ceil(e.t / 12); });
     el.innerHTML = '<h3>Ten years in ' + DATA.town + '</h3><div class="stats">' +
-      [['Mood', Math.round(r.mood) + ' / 100'], ['People', fmt0(r.N) + ' (from 1,000)'], ['Jobs', (r.x.jobs * 100).toFixed(1) + '% of workers'], ['Average wage', r.w.toFixed(1)],
+      [['Mood', Math.round(r.mood) + ' / 100'], ['People', fmt0(r.N) + (S.hist.length > TERM ? ' (from ' + fmt0(S.hist[S.hist.length - 1 - TERM].N) + ')' : '')], ['Jobs', (r.x.jobs * 100).toFixed(1) + '% of workers'], ['Average wage', r.w.toFixed(1)],
        ['Rent share', Math.round(r.x.burden * 100) + '% of take-home'], ['Budget a month', fmt0(r.B)]].map(function (a) { return '<div><dt>' + a[0] + '</dt><dd>' + a[1] + '</dd></div>'; }).join('') +
       '</div><p style="margin-top:14px">' + (evs.length ? 'The town lived through ' + evs.join(', ') + '. ' : 'The weather and the market stayed quiet. ') +
       'Services ended at ' + SVC.map(function (s) { return s.name.toLowerCase() + ' ' + r.G[s.k].toFixed(2); }).join(', ') + '.</p>' +
@@ -223,7 +228,7 @@
       if (c.to === c.from) S.change = c.prev || null;
     } else {
       S.change = { key: key, verb: verb, from: from, to: to, unit: unit, svc: svcKey || null, i: S.hist.length, snap: lastRec(), t: S.town.t, wall: now,
-                   prev: c ? { key: c.key, verb: c.verb, from: c.from, to: c.to, unit: c.unit, t: c.t } : null };
+                   prev: c || null };
     }
     flow();
   }
@@ -296,7 +301,12 @@
   }
 
   /* ---------- charts ---------- */
-  function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim(); }
+  var cssCache = {};
+  function cssv(n) {
+    if (!(n in cssCache)) cssCache[n] = getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+    return cssCache[n];
+  }
+  window.addEventListener('palettechange', function () { cssCache = {}; });
   function charts() {
     var h = S.hist, n = Math.max(TERM, h.length), W = 520, H = 230, L = 40, Rm = 12, Tp = 12, Bt = 26, iw = W - L - Rm, ih = H - Tp - Bt;
     var X = function (t) { return L + (t / n) * iw; };
@@ -314,7 +324,8 @@
     };
     // A: people and jobs
     var Ns = h.map(function (r) { return r.N; }), Es = h.map(function (r) { return r.E; });
-    var lo = 400, hi = 1400; var allv = Ns.concat(Es); if (allv.length) { lo = Math.floor(Math.min(500, Math.min.apply(null, allv) - 50) / 100) * 100; hi = Math.ceil(Math.max(1300, Math.max.apply(null, allv) + 50) / 100) * 100; }
+      var lo = 400, hi = 1400; var allv = Ns.concat(Es); if (allv.length) { lo = Math.floor(Math.min(500, Math.min.apply(null, allv) - 50) / 100) * 100; hi = Math.ceil(Math.max(1300, Math.max.apply(null, allv) + 50) / 100) * 100; }
+      if (lo < 0) lo = 0;
     var step = (hi - lo) / 4, tk = [0, 1, 2, 3, 4].map(function (i) { return lo + i * step; });
     var a = frame(lo, hi, tk) + line(Ns, lo, hi, cssv('c2'), '') + line(Es, lo, hi, cssv('c4'), '6 4') + '</svg>';
     $('#chartA').innerHTML = a;
@@ -335,6 +346,7 @@
     return root + 'assets/figures/town.html?v=' + Date.now() + '#' + encodeURIComponent(JSON.stringify(p ? p.fig : {}));
   }
   function loadFigure() {
+    clearTimeout(figTimer);
     S.figReady = false; var f = $('#fig'); f.onload = function () { S.figReady = true; figLast = ''; sendFigure(); }; f.src = figUrl();
   }
   /* The town figure rebuilds its whole SVG on every message, so send as little as possible:

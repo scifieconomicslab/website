@@ -1,5 +1,6 @@
 node_modules/
 _site/
+.commandcode/
 model/golden.json.bak
 site-preview.zip
 .obsidian/workspace.json

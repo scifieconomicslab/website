@@ -6,8 +6,8 @@ branches:
   - branch: "The Pluriversity"
     sub_branch: "Time and uncertainty"
 profession: "Biologist"
-why: "Stuart Kauffman's concept of the \"adjacent possible\" — the set of all possible next steps from a given state — reframes evolution as the exploration of an expanding space of possibilities."
-summary: "The Lab uses this to frame economic innovation: the question is not \"what is optimal?\" but \"what is adjacent?\" — what can this place do next, given what it already has?"
+why: "Stuart Kauffman's concept of the \"adjacent possible\", the set of all possible next steps from a given state, reframes evolution as the exploration of an expanding space of possibilities."
+summary: "The Lab frames economic innovation with it: the question is \"what is adjacent?\" rather than \"what is optimal?\", meaning what can this place do next, given what it already has?"
 nominated_by: ["alberto", "yudha"]
 status: "agreed"
 ---

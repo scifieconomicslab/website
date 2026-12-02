@@ -8,7 +8,7 @@ layout: base.njk
 <section class="s"><div class="wrap">
   <div class="eyebrow">The people</div>
   <h1>{{ title }}</h1>
-  <p class="lead">{{ lead }}</p>
+  {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
   {% for g in groupOrder %}{% if groups.indexOf(g) >= 0 %}
   <h2 class="pgroup">{{ g }}</h2>
   <div class="pcards">

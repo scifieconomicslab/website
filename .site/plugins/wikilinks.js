@@ -16,7 +16,7 @@ module.exports = function wikilinks(md, opts) {
       const [target, heading] = targetPart.split('#');
       if (embed) {
         const t = state.push('image', 'img', 0);
-        t.attrs = [['src', relUrl((state.env && state.env.pageUrl) || '/', '/assets/' + target.trim())], ['alt', label || target.trim()]];
+        t.attrs = [['src', relUrl((state.env && state.env.pageUrl) || '/', '/assets/' + encodeURI(target.trim()))], ['alt', label || target.trim()]];
         t.children = []; t.content = label || target.trim();
       } else {
         const v = load(); const dest = v.resolve(target.trim());
@@ -30,6 +30,7 @@ module.exports = function wikilinks(md, opts) {
   md.renderer.rules.wikilink = (tokens, idx, o, env) => {
     const { dest, label, heading, raw } = tokens[idx].meta;
     const esc = md.utils.escapeHtml;
+    if (!dest && heading) return `<a class="wikilink" href="#${require('./vault').slugify(heading)}">${esc(label || heading)}</a>`;
     if (!dest) return `<span class="wikilink missing" data-missing="${esc(raw)}" title="No note called ${esc(raw)} yet">${esc(label)}</span>`;
     const href = relUrl((env && env.pageUrl) || '/', dest.url) + (heading ? '#' + require('./vault').slugify(heading) : '');
     return `<a class="wikilink" href="${href}">${esc(label)}</a>`;

@@ -4,10 +4,14 @@ const { load, reset, slugify } = require('./plugins/vault');
 
 // relative URL from one page to another, so the built site also works when opened from a folder (file://)
 const relUrl = (from, to) => {
+  const raw = String(to);
+  // external and scheme-relative URLs pass through untouched
+  if (/^[a-z]+:\/\//i.test(raw) || raw.startsWith('//')) return raw;
   const depth = (from || '/').split('/').filter(Boolean).length;
-  const t = String(to).replace(/^\//, '');
+  if (!raw) return depth ? '../'.repeat(depth) : './';
   // directory URLs get index.html so the built site also opens straight from a folder (file://)
-  return (depth ? '../'.repeat(depth) : './') + (/\/$/.test(String(to)) ? t + 'index.html' : t);
+  const isDir = /\/$/.test(raw) || !/\.[a-z0-9]+$/i.test(raw);
+  return (depth ? '../'.repeat(depth) : './') + raw.replace(/^\//, '') + (isDir ? 'index.html' : '');
 };
 
 module.exports = function (eleventyConfig) {
@@ -28,16 +32,17 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.setLibrary('md', { render: (src, env) => defaultRender(src, Object.assign({ pageUrl: (env && env.page && env.page.url) || '/' }, env || {})) });
   eleventyConfig.addFilter('root', url => relUrl(url, ''));
   eleventyConfig.addFilter('rel', (to, from) => relUrl(from, to));
-  eleventyConfig.addFilter('slug', slugify);
   eleventyConfig.addFilter('json', v => JSON.stringify(v).replace(/</g, '\\u003c'));
   eleventyConfig.addFilter('backlinks', page => load().backlinks(page.inputPath.replace(/^\.\//, '')));
   eleventyConfig.addFilter('noteBody', (rel, pageUrl) => { const n = load().notes.find(n => n.rel === rel); return n ? md.render(n.body, { pageUrl }) : ''; });
-  eleventyConfig.addFilter('workImage', rel => { const f = require('path').join(__dirname, 'assets', 'work', require('path').basename(rel, '.md') + '.svg'); try { return require('fs').readFileSync(f, 'utf8'); } catch (e) { return ''; } });
-  eleventyConfig.addFilter('funderLogo', id => { const fs = require('fs'), path = require('path'), d = path.join(__dirname, 'assets', 'funders'); try { return fs.readdirSync(d).find(f => f.replace(/\.[^.]+$/, '') === id && /\.(png|jpe?g|svg|webp)$/i.test(f)) || ''; } catch (e) { return ''; } });
+  const svgCache = new Map();
+  eleventyConfig.addFilter('workImage', rel => { const f = require('path').join(__dirname, 'assets', 'work', require('path').basename(rel, '.md') + '.svg'); if (svgCache.has(f)) return svgCache.get(f); let s = ''; try { s = require('fs').readFileSync(f, 'utf8'); } catch (e) {} svgCache.set(f, s); return s; });
+  let funderFiles = null;
+  eleventyConfig.addFilter('funderLogo', id => { const fs = require('fs'), path = require('path'), d = path.join(__dirname, 'assets', 'funders'); if (!funderFiles) { try { funderFiles = fs.readdirSync(d); } catch (e) { funderFiles = []; } } return funderFiles.find(f => f.replace(/\.[^.]+$/, '') === id && /\.(png|jpe?g|svg|webp)$/i.test(f)) || ''; });
   eleventyConfig.addFilter('year', s => (s instanceof Date ? String(s.getFullYear()) : String(s || '').slice(0, 4)));
 
   eleventyConfig.addPassthroughCopy({ '.site/assets/js': 'assets/js', '.site/assets/figures': 'assets/figures', '.site/assets/fonts': 'assets/fonts', '.site/assets/funders': 'assets/funders', '.site/assets/img': 'assets/img', '.site/assets/people': 'assets/people', '.site/assets/css/site.css': 'assets/css/site.css' });
-  ['node_modules/**', '_site/**', 'model/**', 'docs/**', 'brief/**', 'templates/**', 'ticker/**', 'copy/**', 'essays/policy-on-opinion-essays.md', 'PLAN.md', 'README.md', 'AUDIT-*.md', '.site/layouts/**', '.site/tools/**', '.site/_data/**', '.site/plugins/**', '.site/assets/**/*.md'].forEach(g => eleventyConfig.ignores.add(g));
+  ['node_modules/**', '_site/**', 'model/**', 'docs/**', 'brief/**', 'templates/**', 'ticker/**', 'copy/**', 'essays/policy-on-opinion-essays.md', 'PLAN.md', 'README.md', 'AUDIT-*.md', '.site/layouts/**', '.site/tools/**', '.site/_data/**', '.site/plugins/**', '.site/assets/**/*.md', '.commandcode/**', '.obsidian/**', '.git/**', '.github/**'].forEach(g => eleventyConfig.ignores.add(g));
   eleventyConfig.setServerOptions({ watch: ['.site/assets/**', '.site/_data/**', '.site/plugins/**'] });
   eleventyConfig.on('eleventy.before', () => {
     reset(); const v = load();

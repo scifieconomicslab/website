@@ -6,7 +6,7 @@ status: working
 period: "2024 to 2025"
 start: 2025-07
 kind: data
-who: "Alberto Cottica"
+who: "Lab principal Alberto Cottica"
 motif: graph
 featured: true
 source_url: "https://edgeryders.eu/t/what-if-we-turned-the-sci-fi-economics-wiki-into-data/19688"
@@ -16,17 +16,11 @@ summary: "A community wiki of economically minded science fiction, turned by an 
 why_it_matters: "Proof that the wiki can become a linked graph of concepts and books. For writers it is a map of which ideas appear where, and which books share them."
 ---
 
-## What it is
+The Science Fiction Economics wiki, "Economic Science Fiction: a selection of works and authors", was a community-maintained list on Edgeryders that covered authors such as Butler, Le Guin, Doctorow and Robinson. By February 2024 it ran to about 5,000 words and was hard to navigate, so Alberto Cottica proposed treating it as data. The scifigraph extractor was that idea carried out.
 
-The Science Fiction Economics wiki, "Economic Science Fiction: a selection of works and authors", is a community-maintained list on Edgeryders that covers authors such as Butler, Le Guin, Doctorow and Robinson. By February 2024 it ran to about 5,000 words and was hard to navigate, so Alberto Cottica proposed treating it as data. The scifigraph extractor is that idea carried out.
+The original plan, posted in February 2024, was to code each work with Open Ethnographer, our tool for reading community conversations as networks, and link concepts by how often they appeared in the same works. In 2025 our Yudhanjaya Wijeratne wrote a Python script that sent each book's review to a language model, which extracted the economic concepts it found and wrote them to a JSON file. The run covered 25 works, mostly novels, and produced 140 concepts, merged to 135. The result was a two-mode network, books on one side and concepts on the other, visualised in Tulip.
 
-## What we did
-
-The original plan, posted in February 2024, was to code each work with Open Ethnographer, the Lab's tool for reading community conversations as networks, and link concepts by how often they appear in the same works. In 2025 Yudhanjaya Wijeratne wrote a Python script that sends each book's review to a language model, which extracts the economic concepts it finds and writes them to a JSON file. The run covered 25 works, mostly novels, and produced 140 concepts, merged to 135. The result is a two-mode network, books on one side and concepts on the other, visualised in Tulip.
-
-## How it turned out
-
-Most of the books share features in one large connected structure, and three form separate islands. Community detection could reveal families of concepts that scholars might not see. The extraction was inconsistent: social credit scoring was found in two books and missed in a third, which Wijeratne put down to the review text and the model's coverage, and a test on the full text of the novel recovered the expected concepts. Cottica expects the islands to merge as the dataset grows. Code and the input and output files are on GitHub under yudhanjaya/scifigraph, and the thread links the related method paper on simplifying networks of ethnographic codes.
+Most of the books shared features in one large connected structure, and three formed separate islands. Community detection could reveal families of concepts that scholars might not see.
 
 ## Sources
 

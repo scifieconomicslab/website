@@ -176,8 +176,9 @@ status: working
 period: "Nov 2023"          # text shown to readers
 start: 2023-11              # YYYY-MM, used for sorting
 kind: workshop              # see the groups below
-who: "J M Applegate, Alberto Cottica"
+who: "Lab principals J M Applegate and Alberto Cottica"
 motif: planets              # picks the illustration
+partners: "100 Years Starship Initiative, the Space Prize"
 featured: false
 source_url: "https://example.org/the-original"
 source_label: "Edgeryders, Designer economies"
@@ -187,7 +188,7 @@ tags: [showcase]
 ---
 ```
 
-Body sections, in this order: `## What it is`, `## What we did`, `## How it turned out`, `## Sources`. Say only what a cited source supports.
+Body: one flowing account of the work in the Lab's voice ("we"), past tense, with no section headings. What it is, what we did and how it went, in natural order; the title, facts box and badges carry the rest. Then `## Sources`, only when links exist. Say only what a cited source supports.
 
 Things to know:
 
@@ -202,7 +203,7 @@ To add a work entry:
 
 1. Copy `templates/work.md` to `work/YYYY-MM-slug.md`.
 2. Fill in the front matter. Set `start` and `period`.
-3. Write the four body sections.
+3. Write the body as prose and add the sources.
 4. Run `python3 .site/tools/make-work-images.py` if the motif is new.
 5. Run `npm run serve` and check `/work/`.
 
@@ -306,36 +307,34 @@ Rules:
 
 ## How we work
 
-Folder: `method/`. The flowchart on the landing page (`#method`) and the list of steps both read the notes that have a `step` number. The chart plays the steps in order when it comes on screen; the reader can pause, replay, or click a node to hold on that step.
+Folder: `method/`. Two files, two jobs:
+
+- `method/index.md` is the prose page, published at `/method/`.
+- `method/flowchart.md` is a data-only note (unpublished, `permalink: false`). Its front matter holds one entry per node in the front-page flowchart:
 
 ```yaml
 ---
-title: "Model running, sliders in hand"
-type: method
-step: 3
-state_label: "Model running, sliders in hand"
-next: [4, 5]                          # steps this one leads to
-edge_label: ["the option fails on paper", "the option holds"]
-tone: leaf                            # colour of the node
-caption_title: "Then we build a model you can run."
-caption_body: "Each option becomes a small model the room can handle."
-summary: "One line for the note page."
+title: "Flowchart data"
+type: method-data
+permalink: false
+eleventyExcludeFromCollections: true
+steps:
+  - step: 1
+    label: "A problem is felt"              # the node's on-chart label
+    next: [2]                               # the steps this one leads to
+    edge: ["we name the problem together"]  # one label per next step, same order
+    tone: rust                              # node colour
 ---
-The body is the note's own text.
 ```
 
-Every line the chart says about a step lives in that step's note: `state_label` on the node, `edge_label` on the arrows, `caption_title` and `caption_body` in the strip underneath. Nothing has to be edited in JavaScript.
-
-Notes that describe the process without being a step live in the same folder and simply omit `step`: `overview.md`, `generative-ethnography.md`, `test-before-commit.md`, and `story-before-commit.md`.
+`_data/method.js` reads that front matter into the chart. Nothing has to be edited in JavaScript.
 
 Rules:
 
-- `next` and `edge_label` must have the same number of items. Each label sits on the line to the matching next step.
+- `next` and `edge` must have the same number of items. Each label sits on the line to the matching next step.
 - Steps are ordered by `step`, which must be unique.
 - `tone` picks the node colour (`rust`, `sky`, `leaf`, `green`, `sun`, and so on).
-- Changing a step number or its links changes the chart. Check the animation after any edit.
-- The summary is the note's one-line summary, shown on the note page at `/method/<slug>/`.
-- `state_label` is the node's on-chart label. `caption_title` and `caption_body` drive the caption strip under the chart. If either is missing, the strip falls back to `state_label` and `summary`, so a step without captions still reads.
+- The chart plays once and stops on the final state; Replay starts it again. Check the animation after any edit.
 
 ## Models
 

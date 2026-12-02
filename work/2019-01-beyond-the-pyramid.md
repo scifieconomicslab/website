@@ -7,7 +7,7 @@ summary: "A paper in the Academy of Management Journal on alternative formal hie
 period: "2020"
 start: 2020-08
 kind: publication
-who: "J M Applegate"
+who: "Lab principal J M Applegate"
 motif: pyramid
 why_it_matters: "Peer-reviewed work that backs the rigour claim."
 featured: false
@@ -16,17 +16,11 @@ source_label: "Beyond the Pyramid: Alternative Formal Hierarchical Structures an
 tags: [showcase]
 ---
 
-## What it is
+Our J M Applegate co-authored "Beyond the Pyramid: Alternative Formal Hierarchical Structures and Team Performance" with Ned Wellman, John Harlow and Erik W. Johnston. It appeared in the Academy of Management Journal, volume 63, issue 4 (August 2020).
 
-Ned Wellman, J M Applegate, John Harlow and Erik W. Johnston published "Beyond the Pyramid: Alternative Formal Hierarchical Structures and Team Performance" in the Academy of Management Journal, volume 63, issue 4 (August 2020), pages 997 to 1027.
+The multi-method study first identified six “pure type” formal hierarchies that teams employed, and used an agent-based computational model in which formal hierarchical differentiation influenced team performance by creating power imbalances that affected team members’ perspective-taking motivation, and by influencing members’ social identification with the team.
 
-## What we did
-
-J M Applegate co-authored it.
-
-## How it turned out
-
-The paper is peer reviewed. We have not summarised its findings because the abstract was not available when this entry was written.
+The modeling results revealed how the effects of the six hierarchies were contingent upon task characteristics. This, along with a field study of 68 clinical nursing shifts in five mid-sized hospitals, led to an expanded, team-level theory: a negatively skewed (inverse pyramid–shaped) formal hierarchy enhanced team performance relative to a positively skewed (pyramid-shaped) hierarchy when task variety was high, but not when task variety was low.
 
 ## Sources
 

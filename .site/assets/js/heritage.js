@@ -9,7 +9,8 @@
   var script = document.currentScript || document.querySelector('script[src*="heritage.js"]');
   var mode = (script && script.getAttribute('data-mode')) || 'page';
   var compact = mode === 'teaser';
-  var siteData = JSON.parse(document.getElementById('site-data').textContent);
+  var island = document.getElementById('site-data'); if (!island) return;
+  var siteData = JSON.parse(island.textContent);
   var D = siteData.heritage;
   if (!D || !D.branches || !D.clusters || !D.thinkers) return;
   var rootEl = document.querySelector('script[data-root]');
@@ -214,7 +215,7 @@
       var t = r.t, ty = p.rowTop + i * (ROW_H + ROW_GAP) + ROW_H / 2;
       var tg = el('g', { class: 'hnode thinker' + (r.primary ? '' : ' secondary'), transform: 'translate(' + p.x + ' ' + (ty - ROW_H / 2) + ')', style: '--c:' + c, tabindex: 0, role: 'button' }, gn);
       var also = (t.branches || []).filter(function (b) { return slugify(b.sub_branch) !== cl.id; }).map(function (b) { return b.sub_branch; });
-      tg.setAttribute('aria-label', t.title + ', ' + t.profession + (also.length ? ' (also in ' + also.join(', ') + ')' : ''));
+      tg.setAttribute('aria-label', t.title + ', ' + (t.profession || '') + (also.length ? ' (also in ' + also.join(', ') + ')' : ''));
       el('rect', { class: 'box', width: COLW, height: ROW_H, rx: 6 }, tg);
       el('circle', { class: 'dot', cx: 14, cy: ROW_H / 2, r: 4 }, tg);
       el('text', { class: 'lbl', x: 28, y: ROW_H / 2, 'dominant-baseline': 'central' }, tg, t.title);
@@ -231,11 +232,10 @@
   });
 
   // ---- interaction (full mode) ----
-  var state = { branch: '', cluster: '', discipline: '', q: '', sel: null };
+  var state = { branch: '', cluster: '', discipline: '', q: '' };
 
   function highlight(id) {
     svg.classList.add('focusing');
-    edges.forEach(function (e) { if (e.thinker === id) e.el.classList.add('hl'); });
     var t = thinkersById[id];
     (t.branches || []).forEach(function (b) {
       var cn = clusterNodes[slugify(b.sub_branch)]; if (cn) cn.classList.add('hl');
@@ -250,7 +250,6 @@
   }
 
   function selectThinker(t) {
-    state.sel = t.id;
     Object.keys(thinkerNodes).forEach(function (k) {
       thinkerNodes[k].forEach(function (n) { n.classList.toggle('sel', k === t.id); });
     });
@@ -333,8 +332,8 @@
         var inScope = true;
         if (state.branch) inScope = (t.branches || []).some(function (b) { return b.branch === state.branch; });
         if (state.cluster) inScope = (t.branches || []).some(function (b) { return slugify(b.sub_branch) === state.cluster; });
-        if (fd) inScope = inScope && t.profession.toLowerCase().indexOf(fd) >= 0;
-        if (q) inScope = inScope && (t.title.toLowerCase().indexOf(q) >= 0 || ((t.why || '') + ' ' + (t.summary || '')).toLowerCase().indexOf(q) >= 0 || t.profession.toLowerCase().indexOf(q) >= 0);
+        if (fd) inScope = inScope && (t.profession || '').toLowerCase().indexOf(fd) >= 0;
+        if (q) inScope = inScope && (t.title.toLowerCase().indexOf(q) >= 0 || ((t.why || '') + ' ' + (t.summary || '')).toLowerCase().indexOf(q) >= 0 || (t.profession || '').toLowerCase().indexOf(q) >= 0);
         n.classList.toggle('dim', !inScope);
       });
     });
@@ -426,7 +425,7 @@
     fall.innerHTML = BRANCH_ORDER.map(function (bn) {
       return '<details class="nest"><summary>' + noteLink(bn, branchUrl[bn]) + '</summary><ul>' + (clustersByBranch[bn] || []).map(function (cl) {
         return '<li>' + noteLink(cl.title, cl.url) + '<ul>' + (byCluster[cl.id] || []).map(function (r) {
-          return '<li>' + noteLink(r.t.title, r.t.url) + ' — ' + esc(r.t.profession) + '</li>';
+          return '<li>' + noteLink(r.t.title, r.t.url) + ' · ' + esc(r.t.profession) + '</li>';
         }).join('') + '</ul></li>';
       }).join('') + '</ul></details>';
     }).join('');

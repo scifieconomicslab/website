@@ -117,8 +117,9 @@
     }
   });
   // Two balanced lines at most, so the node box height never changes.
+  // 14 characters is the widest line that fits the 126px card at 16px serif.
   function wrapLabel(t) {
-    if (t.length <= 16) return [t];
+    if (t.length <= 14) return [t];
     var mid = t.length / 2, best = -1, i;
     for (i = 0; i < t.length; i++) if (t.charAt(i) === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
     return best < 0 ? [t] : [t.slice(0, best), t.slice(best + 1)];
@@ -141,14 +142,8 @@
     gg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pinStep(n.step); } });
   });
   var progress = document.getElementById('mprogress');
-  var capTitle = document.getElementById('mcapTitle');
-  var capBody = document.getElementById('mcapBody');
-  var capLink = document.getElementById('mcapLink');
   var playBtn = document.getElementById('mplay');
   var replayBtn = document.getElementById('mreplay');
-  var rootUrl = document.querySelector('script[data-root]').getAttribute('data-root');
-
-  function noteHref(url) { return rootUrl + String(url).replace(/^\//, '').replace(/\/$/, '/index.html'); }
 
   // ---- beats: one step at a time, in order. Steps that split into two arms share a beat ----
   var ordered = steps.slice().sort(function (a, b) { return a.step - b.step; });
@@ -168,10 +163,8 @@
   });
 
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var STEP_MS = 1150, HOLD_MS = 2600;
-  var timer = null, at = -1, paused = false, pinned = false, userPaused = false;
-  // pinAt null means "follow the autoplay"; a number means a node was clicked
-  var pinAt = null;
+  var STEP_MS = 1150;
+  var timer = null, at = -1, paused = false, pinned = false, userPaused = false, done = false;
 
   function show(el, on) { if (el) el.classList.toggle('on', on); }
 
@@ -187,22 +180,21 @@
   function setCaption(step) {
     var s = byStep[step]; if (!s) return;
     if (progress) progress.textContent = 'Step ' + s.step + ' of ' + ordered.length + ' · ' + s.label;
-    // caption_title / caption_body come from the step's note; fall back to the label and summary
-    if (capTitle) capTitle.textContent = s.caption_title || s.label;
-    if (capBody) capBody.textContent = s.caption_body || s.summary || '';
-    if (capLink) { capLink.href = noteHref(s.url); capLink.hidden = false; }
   }
 
-  function clearCaption() {
-    if (capTitle) capTitle.textContent = '';
-    if (capBody) capBody.textContent = '';
-    if (capLink) capLink.hidden = true;
+  function clearProgress() {
+    if (progress) progress.textContent = '';
   }
 
   function advance() {
     at++;
     if (at >= BEATS.length) {
-      timer = setTimeout(function () { if (!paused && !pinned) { at = -1; render(); clearCaption(); advance(); } }, HOLD_MS);
+      // the tour ends on the final state; the play button restarts it
+      at = BEATS.length - 1;
+      done = true;
+      paused = true;
+      stop();
+      if (playBtn) { playBtn.textContent = 'Play'; playBtn.setAttribute('aria-pressed', 'false'); }
       return;
     }
     render();
@@ -217,8 +209,10 @@
     if (reduceMotion) return;
     stop();
     paused = false;
+    pinned = false;
     if (byUser) userPaused = false;
     if (playBtn) { playBtn.textContent = 'Pause'; playBtn.setAttribute('aria-pressed', 'true'); }
+    if (done) { done = false; at = -1; render(); }
     advance();
   }
 
@@ -231,11 +225,11 @@
 
   function reset() {
     stop();
-    at = -1; pinned = false; pinAt = null;
+    at = -1; pinned = false; done = false;
     Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.remove('on'); });
     Object.keys(edgeEls).forEach(function (k) { edgeEls[k].classList.remove('on'); });
     Object.keys(labEls).forEach(function (k) { labEls[k].classList.remove('on'); });
-    clearCaption();
+    clearProgress();
   }
 
   // clicking a node pins the tour to that step
@@ -245,8 +239,8 @@
     stop();
     paused = true;
     pinned = true;
+    done = false;
     userPaused = false;
-    pinAt = bi;
     at = bi;
     render();
     setCaption(step);
@@ -265,23 +259,22 @@
     Object.keys(labEls).forEach(function (k) { labEls[k].classList.add('on'); });
     if (playBtn) playBtn.hidden = true;
     if (replayBtn) replayBtn.hidden = true;
-    var first = ordered[0];
-    if (first) setCaption(first.step);
+    if (progress) progress.textContent = 'All ' + ordered.length + ' steps';
   } else {
-    if (playBtn) playBtn.addEventListener('click', function () { if (paused) play(true); else pause(true); });
+    if (playBtn) playBtn.addEventListener('click', function () { if (done) { reset(); play(true); } else if (paused) play(true); else pause(true); });
     if (replayBtn) replayBtn.addEventListener('click', function () { reset(); play(true); });
 
     // stop the tour when the figure is off screen or the tab is hidden,
     // but never override a Pause the reader asked for
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { if (paused && !pinned && !userPaused) play(); }
+        if (es[0].isIntersecting) { if (paused && !pinned && !userPaused && !done) play(); }
         else if (!paused) pause();
-      }, { threshold: 0 }).observe(host);
+      }, { threshold: 0.25 }).observe(host);
     }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { if (!paused) pause(); }
-      else if (paused && !pinned && !userPaused) play();
+      else if (paused && !pinned && !userPaused && !done) play();
     });
 
     play();
