@@ -68,8 +68,8 @@
     return 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
   }
 
-  var heritageUrl = root + 'heritage/index.html';
-  var noteHref = function (url) { return root + String(url).replace(/^\//, '').replace(/\/$/, '/index.html'); };
+  var heritageUrl = '/heritage/index.html';
+  var noteHref = function (url) { return '/' + String(url).replace(/^\//, '').replace(/\/$/, '/index.html'); };
   function noteLink(text, url) { return url ? '<a href="' + noteHref(url) + '">' + esc(text) + '</a>' : esc(text); }
   var branchUrl = {};
   for (var bi = 0; bi < D.branches.length; bi++) branchUrl[D.branches[bi].title] = D.branches[bi].url;
